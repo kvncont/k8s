@@ -1,7 +1,7 @@
 apiVersion: karpenter.sh/v1
 kind: NodePool
 metadata:
-  name: nodepool-system
+  name: system
 spec:
   template:
     metadata:
@@ -11,24 +11,26 @@ spec:
       nodeClassRef:
         group: eks.amazonaws.com
         kind: NodeClass
-        name: nodeclass-system
+        name: system
+      
+      taints:
+        - key: CriticalAddonsOnly
+          value: "true"
+          effect: NoSchedule
 
       requirements:
-        - key: "eks.amazonaws.com/instance-category"
-          operator: In
-          values: ["c", "m", "r"]
-        - key: "eks.amazonaws.com/instance-cpu"
-          operator: In
-          values: ["4", "8"]
         - key: "topology.kubernetes.io/zone"
           operator: In
           values: ["us-east-1a", "us-east-1b", "us-east-1c"]
         - key: "kubernetes.io/arch"
           operator: In
-          values: ["arm64"]
+          values: ["amd64"]
+        - key: "node.kubernetes.io/instance-type"
+          operator: In
+          values: ["t3.medium"] # 2 vCPU, 4 Gi memory, 0.06 USD/hour
+        - key: "karpenter.sh/capacity-type"
+          operator: In
+          values: ["on-demand"] # spot, on-demand, reserved
 
   limits:
-    cpu: "50"
-    memory: 64Gi
-    pods: "110"
     nodes: "3"

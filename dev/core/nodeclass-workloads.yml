@@ -1,7 +1,7 @@
 apiVersion: eks.amazonaws.com/v1
 kind: NodeClass
 metadata:
-  name: nodeclass-workloads
+  name: workloads
 spec:
   # Required fields
 
@@ -11,14 +11,14 @@ spec:
 
   subnetSelectorTerms:
     - tags:
-        kubernetes.io/subnet: "public"
+        Name: "public"
         # kubernetes.io/role/internal-elb: "1"
     # Alternative using direct subnet ID
     # - id: "subnet-0123456789abcdef0"
 
   securityGroupSelectorTerms:
     - tags:
-        Name: "secgrp-auto-mode-shared-node"
+        Name: "eks-cluster-sg"
     # Alternative approaches:
     # - id: "sg-0123456789abcdef0"
     # - name: "eks-cluster-security-group"
