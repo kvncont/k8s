@@ -11,14 +11,14 @@ spec:
 
   subnetSelectorTerms:
     - tags:
-        Name: "public"
+        kubernetes.io/subnet: "public"
         # kubernetes.io/role/internal-elb: "1"
     # Alternative using direct subnet ID
     # - id: "subnet-0123456789abcdef0"
 
   securityGroupSelectorTerms:
     - tags:
-        Name: "eks-cluster-sg"
+        Name: "secgrp-auto-mode-shared-node"
     # Alternative approaches:
     # - id: "sg-0123456789abcdef0"
     # - name: "eks-cluster-security-group"
