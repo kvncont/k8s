@@ -3,9 +3,9 @@ kind: Kustomization
 
 resources:
   - alb-ingressclass.yml
-  - nodeclass-apps.yml
+  - nodeclass-workloads.yml
   - nodeclass-system.yml
-  - nodepool-apps.yml
+  - nodepool-workloads.yml
   - nodepool-system.yml
   - storageclass-s3.yml
   - storageclass-efs.yml
